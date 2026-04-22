@@ -1,0 +1,12 @@
+[package]
+name = "wre-core"
+description = "Core domain types for WebAssembly reverse engineering (Module, Function, Address, etc.)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]

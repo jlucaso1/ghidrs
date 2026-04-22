@@ -1,0 +1,15 @@
+[package]
+name = "wre-analyze"
+description = "Static analyses for WebAssembly: xrefs, struct recovery, name recovery, forward/backward taint"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+wasmparser = { workspace = true }
+wre-core = { workspace = true }
+wre-ir = { workspace = true }

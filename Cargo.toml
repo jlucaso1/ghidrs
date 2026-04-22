@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/wre-analyze",
+    "crates/wre-cli",
+    "crates/wre-core",
+    "crates/wre-decompile",
+    "crates/wre-ir",
+    "crates/wre-parse",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jlucaso1/ghidrs"
+authors = ["jlucaso1 <gustavolopes2013.gl@gmail.com>"]
+keywords = ["wasm", "webassembly", "reverse-engineering", "decompiler", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[workspace.dependencies]
+# We only parse WASM — no validation, no component-model, no serde.
+# `simd` stays: real-world modules contain SIMD operators we need to decode.
+wasmparser = { version = "0.247.0", default-features = false, features = ["std", "simd"] }
+wre-analyze = { path = "crates/wre-analyze", version = "0.1.0" }
+wre-core = { path = "crates/wre-core", version = "0.1.0" }
+wre-decompile = { path = "crates/wre-decompile", version = "0.1.0" }
+wre-ir = { path = "crates/wre-ir", version = "0.1.0" }
+wre-parse = { path = "crates/wre-parse", version = "0.1.0" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

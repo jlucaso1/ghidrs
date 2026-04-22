@@ -1,0 +1,15 @@
+[package]
+name = "wre-decompile"
+description = "Pseudo-C emitter for the wre-ir WebAssembly IR"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+wre-analyze = { workspace = true }
+wre-core = { workspace = true }
+wre-ir = { workspace = true }
